@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare+ | Doctor Appointment System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">🏥</div>
+                    <div>
+                        <h1 class="header-title">HealthCare+</h1>
+                        <p class="header-subtitle">Your Health, Our Priority</p>
+                    </div>
+                </div>
+                <button class="emergency-btn" onclick="callEmergency()">
+                    <span class="emergency-icon">🚨</span>
+                    <span>Emergency: 01617791655</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showPage('home')" data-page="home">
+                <span class="tab-icon">🏠</span>
+                <span>Find Doctors</span>
+            </button>
+            <button class="tab-btn" onclick="showPage('doctors-list')" data-page="doctors-list">
+                <span class="tab-icon">📋</span>
+                <span>All Doctors</span>
+            </button>
+            <button class="tab-btn" onclick="showPage('ambulance')" data-page="ambulance">
+                <span class="tab-icon">🚑</span>
+                <span>Ambulance</span>
+            </button>
+        </nav>
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="filters-container">
+                <h2 class="section-title">Find Your Doctor</h2>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="hospitalFilter">🏥 Hospital</label>
+                        <select id="hospitalFilter">
+                            <option value="">All Hospitals</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="specialtyFilter">⚕️ Specialty</label>
+                        <select id="specialtyFilter">
+                            <option value="">All Specialties</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="dayFilter">📅 Day</label>
+                        <select id="dayFilter">
+                            <option value="">All Days</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="searchFilter">🔍 Search</label>
+                        <input type="text" id="searchFilter" placeholder="Search by name...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="doctors-grid" id="doctorsGrid"></div>
+        </div>
+
+        <!-- All Doctors List Page -->
+        <div id="doctors-list" class="page">
+            <div class="table-container">
+                <h2 class="section-title">Complete Doctors Directory</h2>
+                <div class="table-wrapper">
+                    <table class="doctors-table" id="doctorsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Doctor Name</th>
+                                <th>Specialty</th>
+                                <th>Hospital</th>
+                                <th>Available Days</th>
+                                <th>Time Slots</th>
+                                <th>Fee (BDT)</th>
+                                <th>Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctorsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ambulance Service Page -->
+        <div id="ambulance" class="page">
+            <div class="ambulance-header">
+                <h2 class="section-title">Emergency Ambulance Services</h2>
+                <p class="ambulance-subtitle">24/7 Available - Free Service</p>
+            </div>
+            <div class="ambulance-grid" id="ambulanceGrid"></div>
+        </div>
+
+        <!-- Ambulance Booking Form Page -->
+        <div id="ambulance-booking" class="page">
+            <div class="booking-form-container">
+                <button class="back-btn" onclick="showPage('ambulance')">
+                    <span>←</span> Back to Ambulance List
+                </button>
+                <div class="booking-form">
+                    <div class="form-header">
+                        <div class="form-icon">🚑</div>
+                        <h2>Book Ambulance Service</h2>
+                        <p id="selectedAmbulance" class="selected-service"></p>
+                    </div>
+                    <form onsubmit="bookAmbulance(event)">
+                        <div class="form-group">
+                            <label>👤 Your Name *</label>
+                            <input type="text" id="patientName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>📱 Phone Number *</label>
+                            <input type="tel" id="patientPhone" required placeholder="01XXXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>📍 Pickup Location *</label>
+                            <textarea id="patientLocation" required placeholder="Enter detailed address..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span>Book Ambulance (FREE)</span>
+                            <span class="btn-icon">✓</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-icon success">✓</div>
+            <h2>Appointment Confirmed!</h2>
+            <div id="modalMessage" class="modal-message"></div>
+            <div class="serial-number" id="serialNumber"></div>
+            <button class="modal-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Ambulance Confirmation Modal -->
+    <div class="modal" id="ambulanceModal">
+        <div class="modal-overlay" onclick="closeAmbulanceModal()"></div>
+        <div class="modal-content">
+            <div class="modal-icon success">✓</div>
+            <h2>Ambulance Booked Successfully!</h2>
+            <div id="ambulanceMessage" class="modal-message"></div>
+            <button class="modal-btn" onclick="closeAmbulanceModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
